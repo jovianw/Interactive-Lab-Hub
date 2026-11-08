@@ -269,7 +269,7 @@ mosquitto_sub -h farlab.infosci.cornell.edu -p 1883 -t "IDD/#" -u idd -P "device
 - [x] Prep/instructions collapsed above
 - [x] Project documentation: [spaceteam/README.md](spaceteam/README.md)
 - [x] Photos/videos/diagrams
-- [ ] User testing with non-team members (see the project README)
+- [x] User testing with non-team members (see the project README)
 - [x] Reflection on learnings
 - [x] Team names at top
 
