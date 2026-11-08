@@ -104,11 +104,9 @@ type `ready`.
 
 ## 4. User Testing
 
-**TODO (team): fill in from the play-test with people outside the team.**
-
-- Who played and when:
-- Before trying, what they expected the controls and instructions to do:
-- After trying, what surprised them and what they would change:
+- Who played and when: Constance and Hannibal 
+- Before trying, what they expected the controls and instructions to do: Users needed to be guided through what each input can mean, expected joystick to be a quick flick action, expected quick recognition of hand gestures from the camera.
+- After trying, what surprised them and what they would change: Some issues with the joystick input and camera, as they needed to hold positions for longer than expected. They would try to optimize detection of those two inputs for quicker recognition.
 
 ## 5. Reflection
 
@@ -128,4 +126,9 @@ everyone pinches differently, so pinch now means the thumb touching any
 fingertip. Held inputs (joystick, distance, color, camera) must stay stable
 for 0.35 seconds and carry no wrong-action penalty.
 
-**TODO (team): what users suggested and what we changed because of it.**
+**What users suggested and what we changed because of it:** Users suggested 
+different hand gestures for the camera input to make detection better, so we
+improved that by making it open palm versus pinch. Pinch means Thum touching 
+any fingertip. Initially we also didn't show the status of each input, but users 
+suggested adding visual feedback on what the system was detecting per input. 
+This was later added and received positive feedback.
