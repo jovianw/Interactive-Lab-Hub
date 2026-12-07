@@ -320,8 +320,8 @@ class Node:
         a = s.get('asteroid')
         if a:
             count = min(6, a['progress'][self.id]['count'])
-            self.display.show([f"{a['name']}!", 'A / B' if clock >= a['action_start'] else 'READY...',
-                               f'{count} / 6'], cells, now, hazard=a['name'])
+            prompt = 'MASH THE 2 BUTTONS BELOW!' if clock >= a['action_start'] else 'GET READY TO MASH THE 2 BUTTONS BELOW'
+            self.display.show([f"{a['name']}!", prompt, f'{count} / 6'], cells, now, hazard=a['name'])
             return
         task = next(t for t in s['tasks'].values() if t['caller'] == self.id)
         text = damaged_text(instruction(task), s['level'], task['id'])
