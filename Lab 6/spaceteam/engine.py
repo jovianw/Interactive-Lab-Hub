@@ -54,7 +54,7 @@ class Game:
         self.id = uuid.uuid4().hex
         self.level = 1
         self.duration = duration
-        self.error_limit = 5
+        self.error_limit = 10
         self.round_errors = 0
         self.start = now + 7  # Launch animation, then the countdown
         self.end = self.start + duration
@@ -72,7 +72,7 @@ class Game:
 
     @property
     def task_seconds(self):
-        seconds = max(7.5, 20 - .75 * (self.level - 1))
+        seconds = max(15, 40 - 1.5 * (self.level - 1))
         return seconds / 2 if self.level >= FAST_ROUND else seconds
 
     def next_round(self, now):
@@ -202,7 +202,7 @@ class Game:
                 self.matches.pop((player, control), None)
                 if part['progress'] < part['repetitions']:
                     return
-        self.score += max(20, round(100 - 8 * (now - t['issued'])))
+        self.score += max(20, round(100 - 4 * (now - t['issued'])))
         self.completed += 1
         self.notice = 'TASK COMPLETE!'
         self.report(player, now, success=True)
@@ -271,7 +271,7 @@ class Game:
             return
         if self.asteroid_index < 2 and now >= self.start + (18, 39)[self.asteroid_index]:
             self.asteroid_index += 1
-            self.asteroid = dict(name=self.rng.choice(HAZARDS), started=now, action_start=now + 1.5, end=now + 3.5,
+            self.asteroid = dict(name=self.rng.choice(HAZARDS), started=now, action_start=now + 2, end=now + 7,
                                  progress={p: {'count': 0, 'last': None} for p in self.players})
             self.matches.clear()
             return
