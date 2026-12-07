@@ -155,12 +155,12 @@ class Game:
         t = self.tasks.get(player)
         if not t or now < t['issued'] or now >= t['deadline']:
             return
-        # Only explicit button/touch actions are penalized. Analog travel,
-        # uncertain camera detections and color changes are free.
+        # Only wrong button presses are penalized. Touch pads are too easy
+        # to brush by accident, so they are free like everything else.
         pressed = value not in (None, 'released') and value != previous
         part = next((p for p in t['parts'] if p['control'] == control), None)
         if part is None:
-            if self.players[player]['controls'].get(control) in ('button', 'touch') and pressed:
+            if self.players[player]['controls'].get(control) == 'button' and pressed:
                 self.penalty('WRONG ACTION -5', 5)
                 self.report(player, now)
             return
@@ -177,7 +177,7 @@ class Game:
         if not matched:
             part['armed'] = True
             self.matches.pop((player, control), None)
-            if part['kind'] in ('button', 'touch') and pressed:
+            if part['kind'] == 'button' and pressed:
                 self.penalty('WRONG ACTION -5', 5)
                 self.report(player, now)
         if part['hold']:
