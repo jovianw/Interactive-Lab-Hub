@@ -142,7 +142,7 @@ class Hardware:
         import adafruit_mpr121
         device = adafruit_mpr121.MPR121(self.i2c)
         def read():
-            touched = [str(pad) for pad, value in enumerate(device.touched_pins) if value]
+            touched = [str(pad) for pad, value in enumerate(device.touched_pins) if value and 1 <= pad <= 4]
             return touched[0] if touched else 'released'
         self.add('touch', 'touch', read)
 

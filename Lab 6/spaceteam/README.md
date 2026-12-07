@@ -11,7 +11,7 @@ your own station can do.
 ## 1. Project Description
 
 Every player's screen shows one instruction, like "TURN ENCODER 3 CLICKS
-CLOCKWISE" or "TOUCH PAD 7", meant for another player's hardware. Under it is a
+CLOCKWISE" or "TOUCH PAD 3", meant for another player's hardware. Under it is a
 grid of your own sensors showing their live state, so you can see your inputs
 register. Each Pi can have any mix of sensors we support (camera, joystick,
 button, touch pads, rotary encoder, distance, color), and tasks are generated
@@ -62,7 +62,7 @@ MQTT topics under `IDD/jovian21/spaceteam/v1`:
 | Pi | Sensors |
 | --- | --- |
 | A | USB webcam; Mini PiTFT |
-| B | Qwiic joystick, red button, MPR121 touch sensor (pads 0-11); Mini PiTFT |
+| B | Qwiic joystick, red button, MPR121 touch sensor (pads 1-4); Mini PiTFT |
 | C | Qwiic rotary encoder, distance sensor, color sensor; Mini PiTFT |
 
 Sensors are discovered at startup, so roles follow the connected hardware.
@@ -73,7 +73,7 @@ Sensors are discovered at startup, so roles follow the connected hardware.
 - [hardware.py](hardware.py): turns each sensor into a named reading, e.g. the touched pad number:
 
   ```python
-  touched = [str(pad) for pad, value in enumerate(device.touched_pins) if value]
+  touched = [str(pad) for pad, value in enumerate(device.touched_pins) if value and 1 <= pad <= 4]
   return touched[0] if touched else 'released'
   ```
 

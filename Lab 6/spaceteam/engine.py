@@ -5,7 +5,7 @@ import uuid
 CHOICES = {
     'camera': ['pinch', 'open'],
     'joystick': ['up', 'down', 'left', 'right'],
-    'button': ['press'], 'touch': [str(pad) for pad in range(12)],
+    'button': ['press'], 'touch': ['1', '2', '3', '4'],
     'encoder': [-5, -4, -3, -2, 2, 3, 4, 5],
     'distance': ['near', 'middle', 'far'],
     'color': ['red', 'green', 'blue'],
@@ -115,7 +115,7 @@ class Game:
                         candidates.append(candidate)
         fresh = [c for c in candidates if c['kind'] == 'encoder'
                  or c['value'] != self.readings.get((target, c['control']))]
-        # Picks the device first so twelve touch pads don't outweigh one button
+        # Picks the device first so four touch pads don't outweigh one button
         options = fresh or candidates
         control = self.rng.choice(sorted({c['control'] for c in options}))
         part = self.rng.choice([c for c in options if c['control'] == control])
