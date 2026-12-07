@@ -5,7 +5,7 @@ import uuid
 CHOICES = {
     'camera': ['pinch', 'open'],
     'joystick': ['up', 'down', 'left', 'right'],
-    'button': ['press'], 'touch': ['0', '1', '2', '3', '4', '5'],
+    'button': ['press'], 'touch': ['0', '1', '2', '3', '4'],
     'encoder': [-5, -4, -3, -2, 2, 3, 4, 5],
     'distance': ['near', 'middle', 'far'],
     'color': ['red', 'green', 'blue'],
