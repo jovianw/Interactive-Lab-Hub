@@ -45,7 +45,7 @@ class Node:
         self.last_round = None
         self.last_heartbeat = self.last_state = self.last_input = 0
         self.last_phase = self.last_feedback = self.last_start = None
-        self.last_asteroid = self.last_dodge = None
+        self.last_asteroid = self.last_dodge = self.last_end = None
         self.last_level = (None, None)
         self.values = {k: None for k in hardware.controls}
         self.last_touch = {}
@@ -126,6 +126,12 @@ class Node:
                 or seq <= self.sequences.get(key, -1) or data.get('round') != game.id):
             return
         self.sequences[key] = seq
+        if data.get('button') == 'END':
+            # Sends everyone back to the lobby
+            log.info('%s ended the game', who)
+            self.game = None
+            self.ready = False
+            return
         if data.get('button') in ('A', 'B'):
             game.action(who, data['button'], now)
             return
@@ -349,6 +355,12 @@ class Node:
                         self.heartbeat(now)
                     self.keyboard(now)
                     self.buttons(self.display.edges())
+                    # Holding A for 5 seconds ends the game for everyone
+                    held = self.display.last_edge[0]
+                    if (s.get('phase') == 'playing' and self.display.last_buttons[0]
+                            and now - held >= 5 and held != self.last_end):
+                        self.last_end = held
+                        self.send_input('END')
                     if now - self.last_input >= .08:
                         if self.args.simulate:
                             for name, deadline in list(self.sim_release.items()):
