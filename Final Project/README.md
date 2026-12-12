@@ -287,11 +287,25 @@ How a cube goes together:
 4. **Close.** Press the faces together, with the power cable through the bottom opening.
 5. **Install and run** the software on each Pi (see "How to run" at the end of [Part 2](#2-functioning-project)).
 
+Design Process Photos/Videos
+
+https://drive.google.com/file/d/1pSL-ym0P19_ijmEnVsgtF74bN7Vu52nt/view?usp=sharing
+
+<img width="429" height="572" alt="Screenshot 2026-12-12 at 4 57 56 PM" src="https://github.com/user-attachments/assets/c641ca91-0e69-4eed-b908-0070045a8cf0" />
+
+<img width="429" height="576" alt="image" src="https://github.com/user-attachments/assets/3bc28067-83b9-48a3-8444-edcd148e9172" />
+
 ### Testing
 
 [![Click to download video](imgs/playtest-preview.jpg)](imgs/playtest.mp4)
 
 Classmates playing on the finished cubes ([imgs/playtest.mp4](imgs/playtest.mp4))
+
+https://drive.google.com/file/d/1CM_lzLpqTXgfpDbZu5Ud94fn4IDrGN2w/view?usp=sharing
+
+https://drive.google.com/file/d/1H77h8RaNLtntHQFDPIpOlstv5QJNzNZ0/view?usp=sharing
+
+https://drive.google.com/file/d/1mIxaNC0WV6q6nEjtDFkQH-tz1bt41L21/view?usp=sharing
 
 ### Feedback from testing
 
